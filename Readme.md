@@ -40,7 +40,7 @@ The primary goal of this system is to replace manual, paper-based airport operat
 | Database           | Local File System (JSON files)       |
 | Fonts              | Google Fonts — Inter                 |
 | Project Folder     | `airtechbyR`                         |
-| Server Port        | 24702                                |
+| Server Port        | 5000                                 |
 
 ---
 
