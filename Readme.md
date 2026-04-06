@@ -311,7 +311,8 @@ All steps are connected. When a passenger moves to a new stage, the baggage reco
 
 1. Make sure Python 3.11 and Flask are installed.
 2. source myenv/bin/activate
-3. python3 app.py 
+3. pip install flask
+4. python3 app.py 
 
 ---
 
