@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Flight Management - AirTech{% endblock %}
+{% block page_title %}Flight Management{% endblock %}
+
+{% block content %}
+<div class="page-actions">
+    <a href="{{ url_for('add_flight') }}" class="btn btn-primary">+ Add Flight</a>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2>All Flights</h2>
+        <div class="filter-group">
+            <input type="text" id="search-input" placeholder="Search flights..." class="input-search">
+        </div>
+    </div>
+    <div class="table-wrap">
+        <table class="table" id="flights-table">
+            <thead>
+                <tr>
+                    <th>Flight #</th>
+                    <th>Origin</th>
+                    <th>Destination</th>
+                    <th>Departure</th>
+                    <th>Arrival</th>
+                    <th>Gate</th>
+                    <th>Aircraft</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for flight in flights %}
+                <tr>
+                    <td><strong>{{ flight.flight_number }}</strong></td>
+                    <td>{{ flight.origin }}</td>
+                    <td>{{ flight.destination }}</td>
+                    <td>{{ flight.departure }}</td>
+                    <td>{{ flight.arrival }}</td>
+                    <td><span class="gate-badge">{{ flight.gate }}</span></td>
+                    <td>{{ flight.aircraft }}</td>
+                    <td>
+                        <form method="post" action="{{ url_for('update_flight_status', flight_id=flight.id) }}" class="inline-form">
+                            <select name="status" onchange="this.form.submit()" class="select-status status-{{ flight.status.lower().replace(' ', '-') }}">
+                                <option {% if flight.status == 'On Time' %}selected{% endif %}>On Time</option>
+                                <option {% if flight.status == 'Delayed' %}selected{% endif %}>Delayed</option>
+                                <option {% if flight.status == 'Boarding' %}selected{% endif %}>Boarding</option>
+                                <option {% if flight.status == 'Departed' %}selected{% endif %}>Departed</option>
+                                <option {% if flight.status == 'Arrived' %}selected{% endif %}>Arrived</option>
+                                <option {% if flight.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                            </select>
+                        </form>
+                    </td>
+                    <td class="actions-cell">
+                        <a href="{{ url_for('edit_flight', flight_id=flight.id) }}" class="btn btn-sm btn-outline">Edit</a>
+                        <form method="post" action="{{ url_for('delete_flight', flight_id=flight.id) }}" class="inline-form" onsubmit="return confirm('Delete this flight?')">
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+                {% if not flights %}
+                <tr><td colspan="9" class="empty-cell">No flights found. Add a flight to get started.</td></tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

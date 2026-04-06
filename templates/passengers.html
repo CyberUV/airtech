@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}Passengers - AirTech{% endblock %}
+{% block page_title %}Passenger Management{% endblock %}
+
+{% block content %}
+<div class="page-actions">
+    <a href="{{ url_for('add_passenger') }}" class="btn btn-primary">+ Add Passenger</a>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2>All Passengers</h2>
+        <input type="text" id="search-input" placeholder="Search passengers..." class="input-search">
+    </div>
+    <div class="table-wrap">
+        <table class="table" id="flights-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Ticket #</th>
+                    <th>Flight</th>
+                    <th>Seat</th>
+                    <th>Passport</th>
+                    <th>Check-in</th>
+                    <th>Boarding</th>
+                    <th>Arrival</th>
+                    <th>Baggage</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in passengers %}
+                <tr>
+                    <td><strong>{{ p.name }}</strong></td>
+                    <td><code>{{ p.ticket_number }}</code></td>
+                    <td>
+                        {% if p.flight_id and p.flight_id in flights_map %}
+                        <span class="flight-ref">{{ flights_map[p.flight_id].flight_number }}</span>
+                        {% else %}—{% endif %}
+                    </td>
+                    <td>{{ p.seat }}</td>
+                    <td>{{ p.passport }}</td>
+                    <td><span class="badge {% if p.checkin_status == 'Checked In' %}badge-green{% else %}badge-grey{% endif %}">{{ p.checkin_status }}</span></td>
+                    <td><span class="badge {% if p.boarding_status == 'Boarded' %}badge-blue{% else %}badge-grey{% endif %}">{{ p.boarding_status }}</span></td>
+                    <td><span class="badge {% if p.arrival_status == 'Arrived' %}badge-teal{% else %}badge-grey{% endif %}">{{ p.arrival_status }}</span></td>
+                    <td>
+                        {% if p.baggage_tag %}
+                        <code>{{ p.baggage_tag }}</code>
+                        {% else %}<span class="muted">None</span>{% endif %}
+                    </td>
+                    <td class="actions-cell">
+                        {% if p.checkin_status != 'Checked In' %}
+                        <form method="post" action="{{ url_for('checkin_passenger', passenger_id=p.id) }}" class="inline-form">
+                            <button type="submit" class="btn btn-sm btn-green" title="Check In">Check In</button>
+                        </form>
+                        {% endif %}
+                        {% if p.checkin_status == 'Checked In' and p.boarding_status != 'Boarded' %}
+                        <form method="post" action="{{ url_for('board_passenger', passenger_id=p.id) }}" class="inline-form">
+                            <button type="submit" class="btn btn-sm btn-blue" title="Board">Board</button>
+                        </form>
+                        {% endif %}
+                        {% if p.boarding_status == 'Boarded' and p.arrival_status != 'Arrived' %}
+                        <form method="post" action="{{ url_for('arrive_passenger', passenger_id=p.id) }}" class="inline-form">
+                            <button type="submit" class="btn btn-sm btn-teal" title="Arrive">Arrive</button>
+                        </form>
+                        {% endif %}
+                        <a href="{{ url_for('edit_passenger', passenger_id=p.id) }}" class="btn btn-sm btn-outline">Edit</a>
+                        <form method="post" action="{{ url_for('delete_passenger', passenger_id=p.id) }}" class="inline-form" onsubmit="return confirm('Remove this passenger?')">
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+                {% if not passengers %}
+                <tr><td colspan="10" class="empty-cell">No passenger records. Add passengers to get started.</td></tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="info-box">
+    <h3>Passenger Journey Flow</h3>
+    <div class="flow-steps">
+        <div class="flow-step">
+            <div class="flow-step-icon">📋</div>
+            <div class="flow-step-label">Booking</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+            <div class="flow-step-icon">✅</div>
+            <div class="flow-step-label">Check-In</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+            <div class="flow-step-icon">🚶</div>
+            <div class="flow-step-label">Boarding</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+            <div class="flow-step-icon">🛫</div>
+            <div class="flow-step-label">Departure</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+            <div class="flow-step-icon">🛬</div>
+            <div class="flow-step-label">Arrival</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+            <div class="flow-step-icon">🧳</div>
+            <div class="flow-step-label">Baggage</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+            <div class="flow-step-icon">🚪</div>
+            <div class="flow-step-label">Exit</div>
+        </div>
+    </div>
+</div>
+{% endblock %}

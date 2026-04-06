@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Crew & Staff - AirTech{% endblock %}
+{% block page_title %}Crew, Pilots & Staff Management{% endblock %}
+
+{% block content %}
+<div class="page-actions">
+    <a href="{{ url_for('add_staff') }}" class="btn btn-primary">+ Add Staff Member</a>
+</div>
+
+<div class="staff-tabs">
+    <button class="tab-btn active" onclick="filterRole('all', this)">All Staff</button>
+    <button class="tab-btn" onclick="filterRole('Pilot', this)">Pilots</button>
+    <button class="tab-btn" onclick="filterRole('Co-Pilot', this)">Co-Pilots</button>
+    <button class="tab-btn" onclick="filterRole('Cabin Crew', this)">Cabin Crew</button>
+    <button class="tab-btn" onclick="filterRole('Ground Staff', this)">Ground Staff</button>
+    <button class="tab-btn" onclick="filterRole('Security', this)">Security</button>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2>Staff Directory</h2>
+        <input type="text" id="search-input" placeholder="Search staff..." class="input-search">
+    </div>
+    <div class="table-wrap">
+        <table class="table" id="flights-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Employee ID</th>
+                    <th>Role</th>
+                    <th>Assigned Flight</th>
+                    <th>Shift</th>
+                    <th>License</th>
+                    <th>Phone</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in staff %}
+                <tr data-role="{{ s.role }}">
+                    <td><strong>{{ s.name }}</strong></td>
+                    <td><code>{{ s.employee_id }}</code></td>
+                    <td><span class="role-tag role-{{ s.role.lower().replace(' ', '-') }}">{{ s.role }}</span></td>
+                    <td>
+                        {% if s.flight_id and s.flight_id in flights_map %}
+                        <span class="flight-ref">{{ flights_map[s.flight_id].flight_number }}</span>
+                        {% else %}<span class="muted">Unassigned</span>{% endif %}
+                    </td>
+                    <td>{{ s.shift_start }} – {{ s.shift_end }}</td>
+                    <td>{{ s.license if s.license else '—' }}</td>
+                    <td>{{ s.phone }}</td>
+                    <td><span class="badge {% if s.status == 'On Duty' %}badge-green{% else %}badge-grey{% endif %}">{{ s.status }}</span></td>
+                    <td class="actions-cell">
+                        <a href="{{ url_for('edit_staff', staff_id=s.id) }}" class="btn btn-sm btn-outline">Edit</a>
+                        <form method="post" action="{{ url_for('delete_staff', staff_id=s.id) }}" class="inline-form" onsubmit="return confirm('Remove this staff member?')">
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+                {% if not staff %}
+                <tr><td colspan="9" class="empty-cell">No staff records. Add staff to get started.</td></tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+function filterRole(role, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('#flights-table tbody tr[data-role]').forEach(row => {
+        row.style.display = (role === 'all' || row.dataset.role === role) ? '' : 'none';
+    });
+}
+</script>
+{% endblock %}

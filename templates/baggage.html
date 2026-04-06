@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block title %}Baggage Tracking - AirTech{% endblock %}
+{% block page_title %}Baggage Tracking System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h2>All Baggage</h2>
+        <input type="text" id="search-input" placeholder="Search by tag, status..." class="input-search">
+    </div>
+    <div class="table-wrap">
+        <table class="table" id="flights-table">
+            <thead>
+                <tr>
+                    <th>Baggage Tag</th>
+                    <th>Passenger</th>
+                    <th>Flight</th>
+                    <th>Weight</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th>Current Location</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for bag in baggage %}
+                <tr>
+                    <td><strong><code>{{ bag.tag }}</code></strong></td>
+                    <td>
+                        {% if bag.passenger_id in passengers_map %}
+                        {{ passengers_map[bag.passenger_id].name }}
+                        {% else %}Unknown{% endif %}
+                    </td>
+                    <td>
+                        {% if bag.flight_id in flights_map %}
+                        <span class="flight-ref">{{ flights_map[bag.flight_id].flight_number }}</span>
+                        {% else %}—{% endif %}
+                    </td>
+                    <td>{{ bag.weight }}</td>
+                    <td>{{ bag.type }}</td>
+                    <td>
+                        <span class="badge
+                        {% if bag.status == 'Collected' %}badge-green
+                        {% elif 'Board' in bag.status %}badge-blue
+                        {% elif 'Ready' in bag.status %}badge-teal
+                        {% else %}badge-orange{% endif %}">
+                            {{ bag.status }}
+                        </span>
+                    </td>
+                    <td>{{ bag.location }}</td>
+                    <td class="actions-cell">
+                        {% if bag.status != 'Collected' %}
+                        <button class="btn btn-sm btn-outline" onclick="openUpdateModal('{{ bag.id }}', '{{ bag.status }}', '{{ bag.location }}')">Update</button>
+                        <form method="post" action="{{ url_for('collect_baggage', bag_id=bag.id) }}" class="inline-form">
+                            <button type="submit" class="btn btn-sm btn-green">Collected</button>
+                        </form>
+                        {% else %}
+                        <span class="muted">Delivered</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+                {% if not baggage %}
+                <tr><td colspan="8" class="empty-cell">No baggage records found.</td></tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="info-box">
+    <h3>Baggage Journey</h3>
+    <div class="flow-steps">
+        <div class="flow-step">
+            <div class="flow-step-icon">🏷</div>
+            <div class="flow-step-label">Check-In Counter</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+            <div class="flow-step-icon">🔄</div>
+            <div class="flow-step-label">Conveyor Belt</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+            <div class="flow-step-icon">✈</div>
+            <div class="flow-step-label">Aircraft Hold</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+            <div class="flow-step-icon">🛬</div>
+            <div class="flow-step-label">Arrival Belt</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+            <div class="flow-step-icon">✅</div>
+            <div class="flow-step-label">Collected</div>
+        </div>
+    </div>
+</div>
+
+<div id="update-modal" class="modal" style="display:none">
+    <div class="modal-overlay" onclick="closeModal()"></div>
+    <div class="modal-content">
+        <h3>Update Baggage Status</h3>
+        <form id="update-form" method="post">
+            <div class="form-group">
+                <label>Status</label>
+                <select name="status" id="modal-status" class="form-control">
+                    <option>Check-In Counter</option>
+                    <option>Checked In - Loading</option>
+                    <option>Baggage Conveyor</option>
+                    <option>On Board</option>
+                    <option>Aircraft Hold</option>
+                    <option>Ready for Collection</option>
+                    <option>Collected</option>
+                    <option>Lost</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Location</label>
+                <input type="text" name="location" id="modal-location" class="form-control" placeholder="e.g. Belt 3, Counter 4">
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Update</button>
+                <button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+function openUpdateModal(bagId, status, location) {
+    document.getElementById('update-modal').style.display = 'flex';
+    document.getElementById('update-form').action = '/baggage/update/' + bagId;
+    document.getElementById('modal-status').value = status;
+    document.getElementById('modal-location').value = location;
+}
+function closeModal() {
+    document.getElementById('update-modal').style.display = 'none';
+}
+</script>
+{% endblock %}

@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+{% block title %}Control Dashboard - AirTech{% endblock %}
+{% block page_title %}Control Office Dashboard{% endblock %}
+
+{% block content %}
+<div class="stats-grid">
+    <div class="stat-card blue">
+        <div class="stat-icon">🛫</div>
+        <div class="stat-info">
+            <div class="stat-number">{{ stats.total_flights }}</div>
+            <div class="stat-label">Total Flights Today</div>
+        </div>
+    </div>
+    <div class="stat-card green">
+        <div class="stat-icon">✅</div>
+        <div class="stat-info">
+            <div class="stat-number">{{ stats.on_time }}</div>
+            <div class="stat-label">Flights On Time</div>
+        </div>
+    </div>
+    <div class="stat-card orange">
+        <div class="stat-icon">⏳</div>
+        <div class="stat-info">
+            <div class="stat-number">{{ stats.delayed }}</div>
+            <div class="stat-label">Delayed</div>
+        </div>
+    </div>
+    <div class="stat-card red">
+        <div class="stat-icon">❌</div>
+        <div class="stat-info">
+            <div class="stat-number">{{ stats.cancelled }}</div>
+            <div class="stat-label">Cancelled</div>
+        </div>
+    </div>
+    <div class="stat-card purple">
+        <div class="stat-icon">👤</div>
+        <div class="stat-info">
+            <div class="stat-number">{{ stats.total_passengers }}</div>
+            <div class="stat-label">Total Passengers</div>
+        </div>
+    </div>
+    <div class="stat-card teal">
+        <div class="stat-icon">✔</div>
+        <div class="stat-info">
+            <div class="stat-number">{{ stats.checked_in }}</div>
+            <div class="stat-label">Checked In</div>
+        </div>
+    </div>
+    <div class="stat-card indigo">
+        <div class="stat-icon">👷</div>
+        <div class="stat-info">
+            <div class="stat-number">{{ stats.on_duty }}</div>
+            <div class="stat-label">Staff On Duty</div>
+        </div>
+    </div>
+    <div class="stat-card yellow">
+        <div class="stat-icon">🧳</div>
+        <div class="stat-info">
+            <div class="stat-number">{{ stats.in_transit }}</div>
+            <div class="stat-label">Baggage In Transit</div>
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+    <div class="card">
+        <div class="card-header">
+            <h2>Active Flights</h2>
+            <a href="{{ url_for('flights') }}" class="btn btn-sm btn-outline">View All</a>
+        </div>
+        <div class="table-wrap">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Flight</th>
+                        <th>Route</th>
+                        <th>Departure</th>
+                        <th>Gate</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for flight in flights %}
+                    <tr>
+                        <td><strong>{{ flight.flight_number }}</strong></td>
+                        <td class="route-cell">{{ flight.origin }} → {{ flight.destination }}</td>
+                        <td>{{ flight.departure.split(' ')[1] if ' ' in flight.departure else flight.departure }}</td>
+                        <td><span class="gate-badge">{{ flight.gate }}</span></td>
+                        <td><span class="status-badge status-{{ flight.status.lower().replace(' ', '-') }}">{{ flight.status }}</span></td>
+                    </tr>
+                    {% endfor %}
+                    {% if not flights %}
+                    <tr><td colspan="5" class="empty-cell">No flights scheduled.</td></tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2>Passenger Activity</h2>
+            <a href="{{ url_for('passengers') }}" class="btn btn-sm btn-outline">View All</a>
+        </div>
+        <div class="table-wrap">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Ticket</th>
+                        <th>Check-in</th>
+                        <th>Boarding</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in passengers %}
+                    <tr>
+                        <td>{{ p.name }}</td>
+                        <td><code>{{ p.ticket_number }}</code></td>
+                        <td><span class="badge {% if p.checkin_status == 'Checked In' %}badge-green{% else %}badge-grey{% endif %}">{{ p.checkin_status }}</span></td>
+                        <td><span class="badge {% if p.boarding_status == 'Boarded' %}badge-blue{% else %}badge-grey{% endif %}">{{ p.boarding_status }}</span></td>
+                    </tr>
+                    {% endfor %}
+                    {% if not passengers %}
+                    <tr><td colspan="4" class="empty-cell">No passenger records.</td></tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2>Staff On Duty</h2>
+            <a href="{{ url_for('staff') }}" class="btn btn-sm btn-outline">View All</a>
+        </div>
+        <div class="table-wrap">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Role</th>
+                        <th>Shift</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in staff %}
+                    <tr>
+                        <td>{{ s.name }}</td>
+                        <td><span class="role-tag">{{ s.role }}</span></td>
+                        <td>{{ s.shift_start }} – {{ s.shift_end }}</td>
+                        <td><span class="badge {% if s.status == 'On Duty' %}badge-green{% else %}badge-grey{% endif %}">{{ s.status }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2>Baggage Tracking</h2>
+            <a href="{{ url_for('baggage') }}" class="btn btn-sm btn-outline">View All</a>
+        </div>
+        <div class="table-wrap">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Tag</th>
+                        <th>Status</th>
+                        <th>Location</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for b in baggage %}
+                    <tr>
+                        <td><code>{{ b.tag }}</code></td>
+                        <td><span class="badge {% if b.status == 'Collected' %}badge-green{% elif 'Board' in b.status %}badge-blue{% else %}badge-orange{% endif %}">{{ b.status }}</span></td>
+                        <td>{{ b.location }}</td>
+                    </tr>
+                    {% endfor %}
+                    {% if not baggage %}
+                    <tr><td colspan="3" class="empty-cell">No baggage records.</td></tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

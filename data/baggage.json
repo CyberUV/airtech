@@ -1,0 +1,35 @@
+[
+  {
+    "id": "B001",
+    "tag": "BAG-001",
+    "passenger_id": "P001",
+    "flight_id": "FL001",
+    "weight": "23 kg",
+    "status": "Collected",
+    "location": "Baggage Belt 3",
+    "type": "Checked",
+    "created_at": "2026-04-06T08:27:09.108555"
+  },
+  {
+    "id": "B002",
+    "tag": "BAG-002",
+    "passenger_id": "P002",
+    "flight_id": "FL001",
+    "weight": "20 kg",
+    "status": "Collected",
+    "location": "Baggage Belt 3",
+    "type": "Checked",
+    "created_at": "2026-04-06T08:27:09.108561"
+  },
+  {
+    "id": "B003",
+    "tag": "BAG-003",
+    "passenger_id": "P003",
+    "flight_id": "FL002",
+    "weight": "18 kg",
+    "status": "Check-In Counter",
+    "location": "Counter 4",
+    "type": "Checked",
+    "created_at": "2026-04-06T08:27:09.108564"
+  }
+]

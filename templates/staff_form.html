@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} Staff - AirTech{% endblock %}
+{% block page_title %}{{ action }} Staff Member{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="card">
+        <div class="card-header">
+            <h2>{{ action }} Staff Member</h2>
+            <a href="{{ url_for('staff') }}" class="btn btn-sm btn-outline">← Back</a>
+        </div>
+        <form method="post" class="form-grid">
+            <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" name="name" value="{{ member.name if member else '' }}" required placeholder="Full Name" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Employee ID *</label>
+                <input type="text" name="employee_id" value="{{ member.employee_id if member else '' }}" required placeholder="EMP-XXXX" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Role *</label>
+                <select name="role" required class="form-control">
+                    {% for r in ['Pilot', 'Co-Pilot', 'Cabin Crew', 'Ground Staff', 'Security', 'Management', 'Technical'] %}
+                    <option {% if member and member.role == r %}selected{% endif %}>{{ r }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label>License Number</label>
+                <input type="text" name="license" value="{{ member.license if member else '' }}" placeholder="e.g. ATPL-PK-2210" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Assigned Flight</label>
+                <select name="flight_id" class="form-control">
+                    <option value="">None / Unassigned</option>
+                    {% for f in flights %}
+                    <option value="{{ f.id }}" {% if member and member.flight_id == f.id %}selected{% endif %}>
+                        {{ f.flight_number }} — {{ f.origin }} → {{ f.destination }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Status *</label>
+                <select name="status" required class="form-control">
+                    <option {% if member and member.status == 'On Duty' %}selected{% endif %}>On Duty</option>
+                    <option {% if member and member.status == 'Off Duty' %}selected{% endif %}>Off Duty</option>
+                    <option {% if member and member.status == 'On Leave' %}selected{% endif %}>On Leave</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Shift Start *</label>
+                <input type="time" name="shift_start" value="{{ member.shift_start if member else '08:00' }}" required class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Shift End *</label>
+                <input type="time" name="shift_end" value="{{ member.shift_end if member else '16:00' }}" required class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Phone *</label>
+                <input type="text" name="phone" value="{{ member.phone if member else '' }}" required placeholder="e.g. 0300-1234567" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" value="{{ member.email if member else '' }}" placeholder="email@airtech.pk" class="form-control">
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">{{ action }} Staff Member</button>
+                <a href="{{ url_for('staff') }}" class="btn btn-outline">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

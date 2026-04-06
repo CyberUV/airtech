@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} Flight - AirTech{% endblock %}
+{% block page_title %}{{ action }} Flight{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="card">
+        <div class="card-header">
+            <h2>{{ action }} Flight</h2>
+            <a href="{{ url_for('flights') }}" class="btn btn-sm btn-outline">← Back</a>
+        </div>
+        <form method="post" class="form-grid">
+            <div class="form-group">
+                <label>Flight Number *</label>
+                <input type="text" name="flight_number" value="{{ flight.flight_number if flight else '' }}" required placeholder="e.g. AT-101" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Aircraft Type *</label>
+                <input type="text" name="aircraft" value="{{ flight.aircraft if flight else '' }}" required placeholder="e.g. Boeing 737" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Origin *</label>
+                <input type="text" name="origin" value="{{ flight.origin if flight else '' }}" required placeholder="e.g. Karachi (KHI)" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Destination *</label>
+                <input type="text" name="destination" value="{{ flight.destination if flight else '' }}" required placeholder="e.g. Lahore (LHE)" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Departure Date & Time *</label>
+                <input type="datetime-local" name="departure" value="{{ flight.departure.replace(' ', 'T') if flight else '' }}" required class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Arrival Date & Time *</label>
+                <input type="datetime-local" name="arrival" value="{{ flight.arrival.replace(' ', 'T') if flight else '' }}" required class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Gate *</label>
+                <input type="text" name="gate" value="{{ flight.gate if flight else '' }}" required placeholder="e.g. A3" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Capacity</label>
+                <input type="number" name="capacity" value="{{ flight.capacity if flight else 180 }}" min="0" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Status *</label>
+                <select name="status" required class="form-control">
+                    {% for s in ['On Time', 'Delayed', 'Boarding', 'Departed', 'Arrived', 'Cancelled'] %}
+                    <option {% if flight and flight.status == s %}selected{% endif %}>{{ s }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">{{ action }} Flight</button>
+                <a href="{{ url_for('flights') }}" class="btn btn-outline">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

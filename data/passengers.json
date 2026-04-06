@@ -1,0 +1,62 @@
+[
+  {
+    "id": "P001",
+    "name": "Ahmed Khan",
+    "ticket_number": "TKT-78432",
+    "flight_id": "FL001",
+    "seat": "12A",
+    "checkin_status": "Checked In",
+    "boarding_status": "Boarded",
+    "arrival_status": "Arrived",
+    "baggage_tag": "BAG-001",
+    "passport": "PK123456",
+    "phone": "0300-1234567",
+    "email": "ahmed@email.com",
+    "created_at": "2026-04-06T08:27:09.107976"
+  },
+  {
+    "id": "P002",
+    "name": "Sara Ali",
+    "ticket_number": "TKT-78433",
+    "flight_id": "FL001",
+    "seat": "15B",
+    "checkin_status": "Checked In",
+    "boarding_status": "Boarded",
+    "arrival_status": "Arrived",
+    "baggage_tag": "BAG-002",
+    "passport": "PK234567",
+    "phone": "0311-9876543",
+    "email": "sara@email.com",
+    "created_at": "2026-04-06T08:27:09.107982"
+  },
+  {
+    "id": "P003",
+    "name": "Omar Farooq",
+    "ticket_number": "TKT-78501",
+    "flight_id": "FL002",
+    "seat": "7C",
+    "checkin_status": "Not Checked In",
+    "boarding_status": "Not Boarded",
+    "arrival_status": "Pending",
+    "baggage_tag": "",
+    "passport": "PK345678",
+    "phone": "0321-5554321",
+    "email": "omar@email.com",
+    "created_at": "2026-04-06T08:27:09.107984"
+  },
+  {
+    "id": "PC4112",
+    "name": "Rudraksh Yadav",
+    "ticket_number": "TKT-40502-2025",
+    "flight_id": "FL002",
+    "seat": "14B",
+    "checkin_status": "Not Checked In",
+    "boarding_status": "Not Boarded",
+    "arrival_status": "Pending",
+    "baggage_tag": "",
+    "passport": "PK124530",
+    "phone": "915266523",
+    "email": "emak@fuck.you",
+    "created_at": "2026-04-06T14:08:26.152083"
+  }
+]

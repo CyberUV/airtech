@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}Check-in & Boarding - AirTech{% endblock %}
+{% block page_title %}Check-in, Departure & Arrival Coordination{% endblock %}
+
+{% block content %}
+<div class="checkin-grid">
+    <div class="card">
+        <div class="card-header"><h2>Not Yet Checked In</h2><span class="count-badge">{{ passengers | selectattr('checkin_status', 'equalto', 'Not Checked In') | list | length }}</span></div>
+        <div class="passenger-list">
+            {% for p in passengers if p.checkin_status == 'Not Checked In' %}
+            <div class="passenger-card stage-pending">
+                <div class="passenger-card-info">
+                    <div class="passenger-name">{{ p.name }}</div>
+                    <div class="passenger-meta">{{ p.ticket_number }} &bull;
+                        {% if p.flight_id in flights_map %}{{ flights_map[p.flight_id].flight_number }}{% endif %}
+                        &bull; Seat {{ p.seat }}
+                    </div>
+                    {% if p.baggage_tag %}<div class="passenger-meta muted">Baggage: {{ p.baggage_tag }}</div>{% endif %}
+                </div>
+                <form method="post" action="{{ url_for('checkin_passenger', passenger_id=p.id) }}">
+                    <button class="btn btn-green btn-sm">Check In</button>
+                </form>
+            </div>
+            {% else %}
+            <div class="empty-state">All passengers checked in</div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header"><h2>Checked In — Awaiting Boarding</h2><span class="count-badge">{{ passengers | selectattr('checkin_status', 'equalto', 'Checked In') | selectattr('boarding_status', 'equalto', 'Not Boarded') | list | length }}</span></div>
+        <div class="passenger-list">
+            {% for p in passengers if p.checkin_status == 'Checked In' and p.boarding_status == 'Not Boarded' %}
+            <div class="passenger-card stage-checkedin">
+                <div class="passenger-card-info">
+                    <div class="passenger-name">{{ p.name }}</div>
+                    <div class="passenger-meta">{{ p.ticket_number }} &bull;
+                        {% if p.flight_id in flights_map %}{{ flights_map[p.flight_id].flight_number }} — Gate {{ flights_map[p.flight_id].gate }}{% endif %}
+                        &bull; Seat {{ p.seat }}
+                    </div>
+                </div>
+                <form method="post" action="{{ url_for('board_passenger', passenger_id=p.id) }}">
+                    <button class="btn btn-blue btn-sm">Board</button>
+                </form>
+            </div>
+            {% else %}
+            <div class="empty-state">No passengers waiting to board</div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header"><h2>Boarded — In Flight</h2><span class="count-badge">{{ passengers | selectattr('boarding_status', 'equalto', 'Boarded') | selectattr('arrival_status', 'ne', 'Arrived') | list | length }}</span></div>
+        <div class="passenger-list">
+            {% for p in passengers if p.boarding_status == 'Boarded' and p.arrival_status != 'Arrived' %}
+            <div class="passenger-card stage-boarded">
+                <div class="passenger-card-info">
+                    <div class="passenger-name">{{ p.name }}</div>
+                    <div class="passenger-meta">{{ p.ticket_number }} &bull;
+                        {% if p.flight_id in flights_map %}{{ flights_map[p.flight_id].flight_number }}{% endif %}
+                        &bull; Seat {{ p.seat }}
+                    </div>
+                </div>
+                <form method="post" action="{{ url_for('arrive_passenger', passenger_id=p.id) }}">
+                    <button class="btn btn-teal btn-sm">Mark Arrived</button>
+                </form>
+            </div>
+            {% else %}
+            <div class="empty-state">No passengers currently in flight</div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header"><h2>Arrived</h2><span class="count-badge">{{ passengers | selectattr('arrival_status', 'equalto', 'Arrived') | list | length }}</span></div>
+        <div class="passenger-list">
+            {% for p in passengers if p.arrival_status == 'Arrived' %}
+            <div class="passenger-card stage-arrived">
+                <div class="passenger-card-info">
+                    <div class="passenger-name">{{ p.name }}</div>
+                    <div class="passenger-meta">{{ p.ticket_number }} &bull;
+                        {% if p.flight_id in flights_map %}{{ flights_map[p.flight_id].flight_number }}{% endif %}
+                    </div>
+                    {% if p.baggage_tag %}<div class="passenger-meta">Baggage: {{ p.baggage_tag }}</div>{% endif %}
+                </div>
+                <span class="badge badge-teal">Completed</span>
+            </div>
+            {% else %}
+            <div class="empty-state">No arrivals yet</div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header"><h2>Baggage Status at Check-in</h2></div>
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Baggage Tag</th>
+                    <th>Passenger</th>
+                    <th>Flight</th>
+                    <th>Status</th>
+                    <th>Location</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for bag in baggage %}
+                <tr>
+                    <td><code>{{ bag.tag }}</code></td>
+                    <td>{{ passengers_map[bag.passenger_id].name if bag.passenger_id in passengers_map else '—' }}</td>
+                    <td>{{ flights_map[bag.flight_id].flight_number if bag.flight_id in flights_map else '—' }}</td>
+                    <td><span class="badge {% if bag.status == 'Collected' %}badge-green{% elif 'Board' in bag.status %}badge-blue{% else %}badge-orange{% endif %}">{{ bag.status }}</span></td>
+                    <td>{{ bag.location }}</td>
+                </tr>
+                {% endfor %}
+                {% if not baggage %}
+                <tr><td colspan="5" class="empty-cell">No baggage records.</td></tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

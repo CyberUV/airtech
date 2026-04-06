@@ -1,0 +1,72 @@
+[
+  {
+    "id": "S001",
+    "name": "Capt. Tariq Mehmood",
+    "role": "Pilot",
+    "employee_id": "EMP-1001",
+    "flight_id": "FL001",
+    "shift_start": "06:00",
+    "shift_end": "14:00",
+    "status": "On Duty",
+    "license": "ATPL-PK-2210",
+    "phone": "0333-1112233",
+    "email": "tariq@airtech.pk",
+    "created_at": "2026-04-06T08:27:09.108186"
+  },
+  {
+    "id": "S002",
+    "name": "Capt. Nadia Hussain",
+    "role": "Co-Pilot",
+    "employee_id": "EMP-1002",
+    "flight_id": "FL001",
+    "shift_start": "06:00",
+    "shift_end": "14:00",
+    "status": "On Duty",
+    "license": "CPL-PK-3310",
+    "phone": "0334-2223344",
+    "email": "nadia@airtech.pk",
+    "created_at": "2026-04-06T08:27:09.108192"
+  },
+  {
+    "id": "S003",
+    "name": "Bilal Akhtar",
+    "role": "Cabin Crew",
+    "employee_id": "EMP-2001",
+    "flight_id": "FL001",
+    "shift_start": "07:00",
+    "shift_end": "15:00",
+    "status": "On Duty",
+    "license": "",
+    "phone": "0345-3334455",
+    "email": "bilal@airtech.pk",
+    "created_at": "2026-04-06T08:27:09.108194"
+  },
+  {
+    "id": "S004",
+    "name": "Zara Malik",
+    "role": "Ground Staff",
+    "employee_id": "EMP-3001",
+    "flight_id": "",
+    "shift_start": "08:00",
+    "shift_end": "16:00",
+    "status": "On Duty",
+    "license": "",
+    "phone": "0312-4445566",
+    "email": "zara@airtech.pk",
+    "created_at": "2026-04-06T08:27:09.108197"
+  },
+  {
+    "id": "S005",
+    "name": "Hassan Raza",
+    "role": "Security",
+    "employee_id": "EMP-4001",
+    "flight_id": "",
+    "shift_start": "00:00",
+    "shift_end": "08:00",
+    "status": "Off Duty",
+    "license": "",
+    "phone": "0303-5556677",
+    "email": "hassan@airtech.pk",
+    "created_at": "2026-04-06T08:27:09.108199"
+  }
+]

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AirTech Airport Management{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="layout">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">✈</span>
+                    <div>
+                        <div class="logo-title">AirTech</div>
+                        <div class="logo-sub">Airport Management</div>
+                    </div>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}active{% endif %}">
+                    <span class="nav-icon">⬛</span> Control Dashboard
+                </a></li>
+                <li><a href="{{ url_for('flights') }}" class="{% if 'flight' in request.endpoint %}active{% endif %}">
+                    <span class="nav-icon">🛫</span> Flight Management
+                </a></li>
+                <li><a href="{{ url_for('passengers') }}" class="{% if 'passenger' in request.endpoint %}active{% endif %}">
+                    <span class="nav-icon">👤</span> Passengers
+                </a></li>
+                <li><a href="{{ url_for('checkin') }}" class="{% if request.endpoint == 'checkin' %}active{% endif %}">
+                    <span class="nav-icon">✅</span> Check-in & Boarding
+                </a></li>
+                <li><a href="{{ url_for('baggage') }}" class="{% if 'baggage' in request.endpoint %}active{% endif %}">
+                    <span class="nav-icon">🧳</span> Baggage Tracking
+                </a></li>
+                <li><a href="{{ url_for('staff') }}" class="{% if 'staff' in request.endpoint %}active{% endif %}">
+                    <span class="nav-icon">👷</span> Crew & Staff
+                </a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="footer-info">
+                    <span class="status-dot"></span>
+                    <span>System Online</span>
+                </div>
+            </div>
+        </nav>
+
+        <div class="main-content">
+            <header class="top-bar">
+                <div class="top-bar-left">
+                    <h1 class="page-title">{% block page_title %}Dashboard{% endblock %}</h1>
+                </div>
+                <div class="top-bar-right">
+                    <div class="datetime-display" id="datetime"></div>
+                    <div class="airport-badge">AIRTECH INTERNATIONAL</div>
+                </div>
+            </header>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                <div class="flash-messages">
+                  {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">{{ message }}</div>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            {% endwith %}
+
+            <main class="content">
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
